@@ -20,6 +20,9 @@ CORS(app)
 # Database path
 DB_PATH = '/tmp/hotel.db' if os.environ.get('VERCEL') else 'hotel.db'
 
+# Track if database is initialized
+_db_initialized = False
+
 # ==================== DATABASE FUNCTIONS ====================
 
 def get_db():
@@ -123,8 +126,21 @@ def init_db():
     conn.commit()
     conn.close()
 
-# Initialize database on startup
-init_db()
+def ensure_db_initialized():
+    """Ensure database is initialized (call on first request)"""
+    global _db_initialized
+    if not _db_initialized:
+        try:
+            init_db()
+            _db_initialized = True
+        except Exception as e:
+            print(f"Database initialization error: {e}")
+            # Don't set flag so it retries next time
+
+@app.before_request
+def before_request():
+    """Initialize database before first request"""
+    ensure_db_initialized()
 
 # ==================== HELPER FUNCTIONS ====================
 
@@ -587,9 +603,9 @@ def server_error(e):
 
 # ==================== VERCEL HANDLER ====================
 
-# For Vercel serverless
-handler = app
+# For Vercel serverless - export the app
+app = app
 
 # For local development
 if __name__ == '__main__':
-    app.run(debug=True, port=5000)
+    app.run(debug=True, port=5000, host='0.0.0.0')
