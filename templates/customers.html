@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customers - Hotel Management System</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <div class="sidebar">
+        <div class="sidebar-header">
+            <h2>🏨 Hotel MS</h2>
+        </div>
+        <nav class="sidebar-nav">
+            <a href="/dashboard" class="nav-link">📊 Dashboard</a>
+            <a href="/rooms" class="nav-link">🛏️ Rooms</a>
+            <a href="/customers" class="nav-link active">👥 Customers</a>
+            <a href="/booking" class="nav-link">📅 Bookings</a>
+            <a href="/bills" class="nav-link">💰 Bills</a>
+            <a href="#" id="logoutBtn" class="nav-link">🚪 Logout</a>
+        </nav>
+    </div>
+    
+    <div class="main-content">
+        <div class="header">
+            <h1>Customer Management</h1>
+            <button class="btn btn-primary" onclick="showAddCustomerForm()">+ Add Customer</button>
+        </div>
+        
+        <div class="content">
+            <!-- Add Customer Form (Hidden by default) -->
+            <div id="addCustomerForm" class="form-container" style="display: none;">
+                <h3>Add New Customer</h3>
+                <form id="customerForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="customerName">Full Name</label>
+                            <input type="text" id="customerName" required placeholder="Enter full name">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="customerPhone">Phone Number</label>
+                            <input type="tel" id="customerPhone" required placeholder="e.g., 9876543210">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="customerIdProof">ID Proof</label>
+                            <input type="text" id="customerIdProof" required placeholder="e.g., Aadhar, Passport">
+                        </div>
+                    </div>
+                    
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary">Add Customer</button>
+                        <button type="button" class="btn btn-secondary" onclick="hideAddCustomerForm()">Cancel</button>
+                    </div>
+                </form>
+            </div>
+            
+            <!-- Customers Table -->
+            <div class="table-container">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Name</th>
+                            <th>Phone</th>
+                            <th>ID Proof</th>
+                            <th>Registered On</th>
+                        </tr>
+                    </thead>
+                    <tbody id="customersTableBody">
+                        <tr>
+                            <td colspan="5" class="text-center">Loading...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    
+    <script src="/static/js/common.js"></script>
+    <script src="/static/js/customers.js"></script>
+</body>
+</html>

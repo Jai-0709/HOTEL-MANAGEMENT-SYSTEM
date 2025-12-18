@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bookings - Hotel Management System</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <div class="sidebar">
+        <div class="sidebar-header">
+            <h2>🏨 Hotel MS</h2>
+        </div>
+        <nav class="sidebar-nav">
+            <a href="/dashboard" class="nav-link">📊 Dashboard</a>
+            <a href="/rooms" class="nav-link">🛏️ Rooms</a>
+            <a href="/customers" class="nav-link">👥 Customers</a>
+            <a href="/booking" class="nav-link active">📅 Bookings</a>
+            <a href="/bills" class="nav-link">💰 Bills</a>
+            <a href="#" id="logoutBtn" class="nav-link">🚪 Logout</a>
+        </nav>
+    </div>
+    
+    <div class="main-content">
+        <div class="header">
+            <h1>Booking Management</h1>
+            <button class="btn btn-primary" onclick="showAddBookingForm()">+ New Booking</button>
+        </div>
+        
+        <div class="content">
+            <!-- Add Booking Form (Hidden by default) -->
+            <div id="addBookingForm" class="form-container" style="display: none;">
+                <h3>Create New Booking</h3>
+                <form id="bookingForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="bookingRoom">Select Room</label>
+                            <select id="bookingRoom" required>
+                                <option value="">Loading rooms...</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="bookingCustomer">Select Customer</label>
+                            <select id="bookingCustomer" required>
+                                <option value="">Loading customers...</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="checkInDate">Check-in Date</label>
+                            <input type="date" id="checkInDate" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="checkOutDate">Check-out Date</label>
+                            <input type="date" id="checkOutDate" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary">Create Booking</button>
+                        <button type="button" class="btn btn-secondary" onclick="hideAddBookingForm()">Cancel</button>
+                    </div>
+                </form>
+            </div>
+            
+            <!-- Bookings Table -->
+            <div class="table-container">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Booking ID</th>
+                            <th>Customer</th>
+                            <th>Phone</th>
+                            <th>Room</th>
+                            <th>Type</th>
+                            <th>Check-in</th>
+                            <th>Check-out</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="bookingsTableBody">
+                        <tr>
+                            <td colspan="9" class="text-center">Loading...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Checkout Modal -->
+    <div id="checkoutModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Checkout & Generate Bill</h2>
+                <span class="close" onclick="closeCheckoutModal()">&times;</span>
+            </div>
+            <div class="modal-body" id="billDetails">
+                <!-- Bill details will be shown here -->
+            </div>
+        </div>
+    </div>
+    
+    <script src="/static/js/common.js"></script>
+    <script src="/static/js/booking.js"></script>
+</body>
+</html>

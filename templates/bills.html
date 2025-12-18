@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bills - Hotel Management System</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <div class="sidebar">
+        <div class="sidebar-header">
+            <h2>🏨 Hotel MS</h2>
+        </div>
+        <nav class="sidebar-nav">
+            <a href="/dashboard" class="nav-link">📊 Dashboard</a>
+            <a href="/rooms" class="nav-link">🛏️ Rooms</a>
+            <a href="/customers" class="nav-link">👥 Customers</a>
+            <a href="/booking" class="nav-link">📅 Bookings</a>
+            <a href="/bills" class="nav-link active">💰 Bills</a>
+            <a href="#" id="logoutBtn" class="nav-link">🚪 Logout</a>
+        </nav>
+    </div>
+    
+    <div class="main-content">
+        <div class="header">
+            <h1>Billing History</h1>
+        </div>
+        
+        <div class="content">
+            <!-- Bills Table -->
+            <div class="table-container">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Bill ID</th>
+                            <th>Customer Name</th>
+                            <th>Room Number</th>
+                            <th>Check-in</th>
+                            <th>Check-out</th>
+                            <th>Days</th>
+                            <th>Price/Day (₹)</th>
+                            <th>Total Amount (₹)</th>
+                            <th>Date</th>
+                        </tr>
+                    </thead>
+                    <tbody id="billsTableBody">
+                        <tr>
+                            <td colspan="9" class="text-center">Loading...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    
+    <script src="/static/js/common.js"></script>
+    <script src="/static/js/bills.js"></script>
+</body>
+</html>
